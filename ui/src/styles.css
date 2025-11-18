@@ -1,0 +1,5 @@
+body { margin:0; padding:0; background:#fafafa; color:#222; }
+#root { max-width:900px; margin:40px auto; }
+button { padding:6px 10px; cursor:pointer; }
+input[type=file] { display:inline-block; }
+

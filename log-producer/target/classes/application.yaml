@@ -1,0 +1,9 @@
+server:
+  port: 8081
+spring:
+  main:
+    allow-bean-definition-overriding: true
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %logger{36} - %msg %n"
+

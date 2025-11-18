@@ -1,0 +1,4 @@
+2025-11-13 14:49:17,202 INFO [main] d.c.ServiceFolder - set log4j.shutdownHookEnabled = 'false' from default
+2025-11-13 14:49:17,206 INFO [main] d.c.ServiceFolder - set logging.config = 'classpath:${HOST_LOG:nofile}-${HOST_NET:dev}.xml' from /application-local.properties
+2025-11-13 15:10:42,240 INFO [main] d.c.ServiceFolder - set log4j.shutdownHookEnabled = 'false' from default
+2025-11-13 15:10:42,245 INFO [main] d.c.ServiceFolder - set logging.config = 'classpath:${HOST_LOG:nofile}-${HOST_NET:dev}.xml' from /application-local.properties

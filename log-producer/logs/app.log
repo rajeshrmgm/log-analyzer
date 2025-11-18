@@ -1,0 +1,48 @@
+2025-02-15 10:12:43.512  INFO 14563 --- [main] o.s.b.StartupInfoLogger                  : Starting LogProducerApplication v1.0.0 using Java 17
+2025-02-15 10:12:43.532  INFO 14563 --- [main] o.s.b.StartupInfoLogger                  : No active profile set, falling back to default profiles: default
+
+2025-02-15 10:12:45.112  INFO 14563 --- [main] o.a.s.c.SolrClient                        : SolrClient initialized with URL: http://localhost:8983/solr/logs_core
+
+2025-02-15 10:12:45.298  INFO 14563 --- [main] o.s.b.w.e.t.TomcatWebServer              : Tomcat started on port(s): 8080 (http)
+2025-02-15 10:12:45.301  INFO 14563 --- [main] com.demo.LogProducerApplication          : Started LogProducerApplication in 2.345 seconds
+
+2025-02-15 10:12:45.902  INFO 14563 --- [http-nio-8080-exec-1] c.d.c.LogController                       : Received log ingestion request
+
+2025-02-15 10:12:46.112  INFO 14563 --- [pool-4-thread-1] o.a.s.c.SolrClient                        : Executing Solr query: q=*:*&fq=timestamp:[NOW-1DAY TO NOW]
+2025-02-15 10:12:46.402  WARN 14563 --- [pool-4-thread-1] o.a.s.c.SolrClient                        : Slow Solr query detected: 289ms (threshold 200ms)
+
+2025-02-15 10:12:46.612 ERROR 14563 --- [pool-4-thread-1] o.a.s.c.SolrClient                        : Error indexing document into Solr core logs_core
+org.apache.solr.client.solrj.impl.HttpSolrClient$RemoteSolrException: ERROR: [doc=log-2371283] missing required field: id
+    at org.apache.solr.client.solrj.impl.HttpSolrClient.executeMethod(HttpSolrClient.java:625)
+    at org.apache.solr.client.solrj.impl.HttpSolrClient.request(HttpSolrClient.java:279)
+    at org.apache.solr.client.solrj.SolrClient.add(SolrClient.java:221)
+    at com.demo.service.SolrIndexService.indexDocument(SolrIndexService.java:48)
+
+2025-02-15 10:12:47.112  INFO 14563 --- [http-nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Completed 200 OK, took 85 ms
+
+2025-02-15 10:12:48.311 ERROR 14563 --- [http-nio-8080-exec-3] c.d.c.LogController                       : Failed to process request
+java.lang.NullPointerException: Cannot invoke "String.length()" because "message" is null
+    at com.demo.service.LogService.process(LogService.java:34)
+    at com.demo.controller.LogController.upload(LogController.java:26)
+    at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+
+2025-02-15 10:12:48.412  WARN 14563 --- [http-nio-8080-exec-3] o.s.web.servlet.DispatcherServlet        : Handler execution resulted in exception: NullPointerException
+
+2025-02-15 10:12:50.112  INFO 14563 --- [pool-4-thread-2] o.a.s.c.SolrClient                        : Executing Solr commit
+2025-02-15 10:12:50.512 ERROR 14563 --- [pool-4-thread-2] o.a.s.c.SolrClient                        : Solr commit failed due to locked index
+org.apache.solr.common.SolrException: LOCKED: Index locked for write operation
+    at org.apache.solr.update.CommitUpdateCommand.write(CommitUpdateCommand.java:48)
+
+2025-02-15 10:12:51.812  WARN 14563 --- [http-nio-8080-exec-5] o.a.c.loader.WebappClassLoaderBase        : The web application [ROOT] appears to have started a thread named [log-scheduler] but has failed to stop it. This is very likely to create a memory leak.
+
+2025-02-15 10:12:55.007  INFO 14563 --- [http-nio-8080-exec-6] c.d.c.HealthController                     : /health ping OK
+
+2025-02-15 10:12:56.213  INFO 14563 --- [pool-4-thread-3] o.a.s.c.SolrClient                        : Executing Solr query: q=error:true
+2025-02-15 10:12:56.599 ERROR 14563 --- [pool-4-thread-3] o.a.s.c.SolrClient                        : Solr connection timeout (5000ms)
+java.net.SocketTimeoutException: Read timed out
+
+2025-02-15 10:12:57.318  INFO 14563 --- [http-nio-8080-exec-7] c.d.c.LogController                       : Received log ingestion request
+2025-02-15 10:12:57.352  WARN 14563 --- [http-nio-8080-exec-7] c.d.c.LogController                       : Incoming log payload too large (5.6MB)
+
+2025-02-15 10:12:58.002  ERROR 14563 --- [http-nio-8080-exec-7] o.s.w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error - unexpected character]
+

@@ -1,0 +1,21 @@
+version: '3.8'
+services:
+  log-producer:
+    build: ./log-producer
+    ports:
+      - "8081:8081"
+  analyzer:
+    build: ./analyzer
+    env_file: .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - analyzer-data:/app/data
+  ui:
+    build: ./ui
+    ports:
+      - "3000:3000"
+
+volumes:
+  analyzer-data:
+
